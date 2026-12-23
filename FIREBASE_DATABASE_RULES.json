@@ -1,0 +1,30 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "content": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'REPLACE_WITH_TEACHER_EMAIL'"
+    },
+    "roomRequests": {
+      ".read": "auth != null && auth.token.email === 'REPLACE_WITH_TEACHER_EMAIL'",
+      ".indexOn": ["status"],
+      "$requestId": {
+        ".read": "auth != null && (auth.token.email === 'REPLACE_WITH_TEACHER_EMAIL' || data.child('uid').val() === auth.uid)",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.token.email === 'REPLACE_WITH_TEACHER_EMAIL')"
+      }
+    },
+    "rooms": {
+      ".read": "auth != null && auth.token.email === 'REPLACE_WITH_TEACHER_EMAIL'",
+      "$roomCode": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.token.email === 'REPLACE_WITH_TEACHER_EMAIL'",
+        "members": {
+          "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'REPLACE_WITH_TEACHER_EMAIL')"
+          }
+        }
+      }
+    }
+  }
+}
